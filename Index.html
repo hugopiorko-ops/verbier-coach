@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>VERBIER 77K</title>
+
+  <!-- Native iOS / Android PWA Standalone Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VERBIER 77K" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#07090D" />
+
+  <!-- Embedded SVG App Icon & Web App Manifest Data URI -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF5A1F'/%3E%3Cstop offset='100%25' stop-color='%23FF8A00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%2307090D'/%3E%3Cpath d='M24 134 L66 52 L94 94 L124 38 L156 134 Z' fill='none' stroke='url(%23g)' stroke-width='11' stroke-linejoin='round'/%3E%3Ccircle cx='124' cy='38' r='8' fill='%2306B6D4'/%3E%3Ctext x='90' y='162' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='900' font-size='16' letter-spacing='1' fill='%23F8FAFC' text-anchor='middle'%3EVERBIER 77K%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22VERBIER%2077K%20Alpine%20Coach%22%2C%22short_name%22%3A%22VERBIER%2077K%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2307090D%22%2C%22theme_color%22%3A%22%2307090D%22%7D" />
+
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            oled: {
+              bg: '#07090D',
+              card: '#111622',
+              surface: '#192132',
+              blaze: '#FF5A1F',
+              emerald: '#10B981',
+              purple: '#A855F7',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: #07090D;
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Native App Shell Layout */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      background-color: #07090D;
+      position: relative;
+      border-left: 1px solid rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    #app-header {
+      padding-top: calc(10px + var(--sat));
+      background: rgba(7, 9, 13, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    #app-scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding-bottom: calc(92px + var(--sab));
+      scroll-behavior: smooth;
+    }
+
+    #app-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    #app-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      padding-bottom: max(10px, var(--sab));
+      background: rgba(11, 15, 24, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 35;
+    }
+
+    /* Tactile Spring Button Physics */
+    .tap-spring {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tap-spring:active {
+      transform: scale(0.965);
+    }
+
+    /* Animated Checkmark Ring Pop */
+    @keyframes checkPop {
+      0% { transform: scale(0.75); }
+      55% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .check-pop {
+      animation: checkPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Native Slide-Up Bottom Sheet */
+    .sheet-backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.22s ease;
+    }
+
+    .bottom-sheet-panel {
+      background: #111622;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px 26px 0 0;
+      padding-bottom: max(20px, var(--sab));
+      animation: slideUpSheet 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Top Safe-Area Floating Toast */
+    #native-toast {
+      position: fixed;
+      top: calc(12px + var(--sat));
+      left: 50%;
+      transform: translate(-50%, -140%);
+      z-index: 60;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #native-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Prevent iOS Safari input focus zoom */
+    input[type="number"], input[type="text"], select {
+      font-size: 16px !important;
+    }
+
+    /* Highlight Pulse when jumping from 7-Day Strip */
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 90, 31, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0); }
+    }
+    .pulse-target {
+      animation: cardPulse 0.9s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Native iOS/Android Top Toast -->
+  <div id="native-toast" class="w-[92%] max-w-[420px]">
+    <div class="bg-[#192132]/95 border border-white/15 shadow-2xl rounded-full px-4 py-2.5 flex items-center justify-center gap-2.5 backdrop-blur-xl">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toast-msg" class="text-[13px] font-bold text-white tracking-tight truncate">Workout Logged!</span>
+    </div>
+  </div>
+
+  <!-- Main Locked 100dvh Native App Shell -->
+  <div id="app-shell">
+
+    <!-- Sticky Native App Top Header -->
+    <header id="app-header" class="px-4 pb-2.5 no-select">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF5A1F] to-amber-500 flex items-center justify-center shadow-lg shadow-[#FF5A1F]/25 shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[15px] font-black tracking-tight text-white">VERBIER 77K</h1>
+              <span id="header-streak-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] border border-[#FF5A1F]/30 tabular-nums">🔥 0</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium tabular-nums">Hugo Piorkowski • <span id="header-countdown" class="text-slate-200 font-semibold">--d to Race</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openInstallSheet()" class="tap-spring h-9 px-3 rounded-full bg-[#192132] hover:bg-slate-800 border border-white/10 text-[12px] font-bold text-slate-200 flex items-center gap-1.5">
+            <span>📲</span>
+            <span>Install</span>
+          </button>
+          <button onclick="openQuickLogSheet()" class="tap-spring h-9 px-3 rounded-full bg-[#FF5A1F] text-white text-[12px] font-extrabold shadow-md shadow-[#FF5A1F]/25 flex items-center gap-1">
+            <span>+ Log</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Independent Momentum Scroll Container -->
+    <main id="app-scroll-container" class="px-4 pt-3 space-y-4">
+
+      <!-- ==================== VIEW 1: TODAY & WEEKLY MICROCYCLE ==================== -->
+      <section id="view-today" class="space-y-4">
+
+        <!-- Swipeable Week Switcher + Animated Dual Progress Bars -->
+        <div id="week-swipe-zone" class="bg-[#111622] border border-white/[0.08] rounded-2xl p-3.5 space-y-3 no-select">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="changeWeek(-1)" aria-label="Previous Week" class="tap-spring w-11 h-11 rounded-xl bg-[#192132] border border-white/10 flex items-center justify-center text-slate-200 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="flex-1 text-center">
+              <div class="relative inline-block w-full">
+                <select id="week-select" onchange="selectWeek(Number(this.value))" class="w-full appearance-none bg-transparent text-center text-[15px] font-black text-white focus:outline-none cursor-pointer pr-4">
+                  <!-- Populated by JS -->
+                </select>
+                <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs">▾</span>
+              </div>
+              <p id="week-phase-pill" class="text-[11px] font-semibold text-[#FF5A1F] mt-0.5 truncate">Phase 1: Aerobic Rebuild • Dec 21–27</p>
+            </div>
+
+            <button onclick="changeWeek(1)" aria-label="Next Week" class="tap-spring w-11 h-11 rounded-xl bg-[#192132] border border-white/10 flex items-center justify-center text-slate-200 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Dual Animated Progress Bars (Distance & Vertical Gain) -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="bg-[#07090D]/70 rounded-xl p-2.5 border border-white/[0.06] space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] tabular-nums">
+                <span class="text-slate-400 font-semibold">Distance</span>
+                <span id="wk-dist-text" class="font-extrabold text-white">0 / 48 km</span>
+              </div>
+              <div class="h-2 w-full bg-[#192132] rounded-full overflow-hidden">
+                <div id="wk-dist-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#07090D]/70 rounded-xl p-2.5 border border-white/[0.06] space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] tabular-nums">
+                <span class="text-slate-400 font-semibold">Vert D+</span>
+                <span id="wk-vert-text" class="font-extrabold text-amber-400">0 / 1,200m</span>
+              </div>
+              <div class="h-2 w-full bg-[#192132] rounded-full overflow-hidden">
+                <div id="wk-vert-bar" class="h-full bg-[#FF5A1F] rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7-Day Horizontal Strip (M T W T F S S) -->
+          <div id="day-strip-container" class="grid grid-cols-7 gap-1.5 pt-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- "UP NEXT / TODAY" Spotlight Hero Card -->
+        <div id="spotlight-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Full 7-Day Swipeable Workout Cards List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1 no-select">
+            <h2 class="text-[12px] font-extrabold uppercase tracking-wider text-slate-400">Week Schedule (Swipe → to Complete)</h2>
+            <button onclick="jumpToCurrentWeek()" class="text-[12px] font-bold text-[#FF5A1F] active:opacity-70">Today</button>
+          </div>
+          <div id="week-cards-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 2: VERBIER 77K RACE TELEMETRY ==================== -->
+      <section id="view-verbier" class="hidden space-y-4">
+
+        <!-- Course Summary Hero -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] border border-[#FF5A1F]/30">UTMB World Series • Sat Jul 10, 2027</span>
+              <h2 class="text-[18px] font-black text-white mt-1.5 tracking-tight">X-Traversée 77.3 km</h2>
+              <p class="text-[12px] text-slate-400 tabular-nums">La Fouly (1,600m) → Verbier (1,500m) • <span class="text-amber-400 font-bold">+5,229m D+</span> / -5,529m D-</p>
+            </div>
+            <div class="text-right tabular-nums shrink-0">
+              <span class="text-[11px] text-slate-400 block">Sunset</span>
+              <span class="text-[14px] font-black text-cyan-400">21:22</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Course Elevation Profile -->
+          <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-400 font-semibold">Tap any pass or checkpoint:</span>
+              <span id="svg-cp-readout" class="font-bold text-[#FF5A1F] tabular-nums">Col des Chevaux • 2,714m</span>
+            </div>
+            <div class="w-full overflow-hidden">
+              <svg id="verbier-svg-profile" viewBox="0 0 360 135" class="w-full h-36 select-none">
+                <!-- Populated by JS -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Interactive Finish Time & Pit-Stop Simulator Slider -->
+          <div class="bg-[#192132]/75 border border-white/[0.08] rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-bold text-slate-200">Target Finish Time</span>
+              <span id="verbier-target-display" class="text-[18px] font-black text-[#FF5A1F] tabular-nums">13:15:00</span>
+            </div>
+            <input id="verbier-time-slider" type="range" min="690" max="930" step="15" value="795" oninput="updateVerbierSimulator()" class="w-full accent-[#FF5A1F] h-2 bg-slate-800 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400 tabular-nums">
+              <span>11:30 (Elite Top-10%)</span>
+              <span>13:15 (Top-20%)</span>
+              <span>15:30 (Solid)</span>
+            </div>
+
+            <!-- Live Computed Race Telemetry Pills -->
+            <div id="verbier-sim-kpis" class="grid grid-cols-3 gap-2 pt-1 tabular-nums">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 Checkpoints & 4 Crew Hubs List -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[14px] font-black text-white">9 Checkpoints & 4 Crew Hubs</h3>
+            <span class="text-[11px] font-bold text-cyan-400">Start 09:00 CEST</span>
+          </div>
+          <div id="verbier-checkpoints-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive 10-Item UTMB Compulsory Kit Checklist -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[14px] font-black text-white">UTMB Compulsory Kit</h3>
+              <p class="text-[11px] text-slate-400">Mandatory inspection at La Fouly bib pickup</p>
+            </div>
+            <span id="kit-progress-badge" class="text-[12px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">0/10</span>
+          </div>
+          <div id="kit-checklist-items" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 3: GARMIN SYNC HUB & ANALYTICS ==================== -->
+      <section id="view-garmin" class="hidden space-y-4">
+
+        <!-- One-Tap Garmin Connect Importer Card -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">⌚ Garmin Connect Auto-Matcher</span>
+              <h2 class="text-[17px] font-black text-white mt-1.5">Sync Your Garmin Activities</h2>
+              <p class="text-[12px] text-slate-400 mt-0.5 leading-relaxed">Upload <code class="text-cyan-300 font-mono">Activities.csv</code>, <code class="text-cyan-300 font-mono">.TCX</code>, or <code class="text-cyan-300 font-mono">.GPX</code> files. Activities auto-match to your 29-week plan (±1 day) and update actual km & D+.</p>
+            </div>
+          </div>
+
+          <!-- Big Thumb-Friendly File Picker Zone -->
+          <label class="tap-spring block border-2 border-dashed border-cyan-500/40 bg-[#07090D]/80 hover:bg-cyan-950/15 rounded-2xl p-5 text-center cursor-pointer transition">
+            <input type="file" multiple accept=".csv,.tcx,.gpx,.xml" onchange="handleGarminUpload(event.target.files)" class="hidden" />
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto mb-2.5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="text-[14px] font-extrabold text-white">Tap to Upload Garmin CSV / TCX / GPX</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Instant offline parsing & date matching</p>
+          </label>
+
+          <!-- Instant Demo Test Button -->
+          <button onclick="loadSampleDecGarminLog()" class="tap-spring w-full h-12 rounded-xl bg-[#192132] hover:bg-slate-800 border border-white/10 text-[13px] font-bold text-cyan-300 flex items-center justify-center gap-2">
+            <span>⚡</span>
+            <span>Load Sample Dec Garmin Log (Test Sync)</span>
+          </button>
+        </div>
+
+        <!-- Push Workouts to Watch / iOS Calendar (.ICS) -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div>
+            <h3 class="text-[14px] font-black text-white">Push Schedule to Phone / Watch Calendar</h3>
+            <p class="text-[11px] text-slate-400">Sync HR targets (Z2 132–146, Track Z4 162–170 bpm) & Dubai locations</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="exportICS('block')" class="tap-spring p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-left">
+              <span class="text-[12px] font-extrabold text-cyan-300 block">📆 Next 4 Weeks</span>
+              <span class="text-[10px] text-slate-400">Download .ICS (28d)</span>
+            </button>
+            <button onclick="exportICS('full')" class="tap-spring p-3 rounded-xl bg-[#FF5A1F]/15 border border-[#FF5A1F]/35 text-left">
+              <span class="text-[12px] font-extrabold text-[#FF5A1F] block">🏔️ Full 29 Weeks</span>
+              <span class="text-[10px] text-slate-400">Download .ICS (203d)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 29-Week Volume & Vertical Progression SVG Chart -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[14px] font-black text-white">29-Week Macro Progression</h3>
+              <p class="text-[11px] text-slate-400">Peak Week 24: <span class="text-white font-bold">102 km</span> & <span class="text-[#FF5A1F] font-bold">+4,800m D+</span></p>
+            </div>
+            <div class="text-right tabular-nums text-[11px]">
+              <span id="macro-total-logged" class="font-extrabold text-emerald-400 block">0 km logged</span>
+              <span id="macro-vert-logged" class="text-slate-400">0 m D+</span>
+            </div>
+          </div>
+
+          <div class="bg-[#07090D] border border-white/[0.06] rounded-xl p-2.5">
+            <svg id="macro-svg-chart" viewBox="0 0 360 140" class="w-full h-36 select-none">
+              <!-- Populated by JS -->
+            </svg>
+            <div class="flex items-center justify-center gap-4 text-[10px] font-semibold text-slate-400 pt-1">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></span>Plan km</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>Logged km</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-1 bg-[#FF5A1F] inline-block"></span>Vert D+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Synced Garmin Feed -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[14px] font-black text-white">Synced Garmin Feed</h3>
+            <span id="garmin-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 tabular-nums">0 Activities</span>
+          </div>
+          <div id="garmin-feed-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 4: FUEL & GYM PROTOCOLS ==================== -->
+      <section id="view-fuel" class="hidden space-y-4">
+
+        <!-- Live Race & Long-Run Fueling Calculator -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">PF30 + Precision Hydration</span>
+              <h2 class="text-[16px] font-black text-white mt-0.5">Fuel & Flask Calculator</h2>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">85g Carbs/hr</span>
+          </div>
+
+          <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3.5 space-y-3">
+            <div>
+              <div class="flex justify-between text-[12px] mb-1 tabular-nums">
+                <span class="text-slate-300 font-semibold">Session / Race Duration</span>
+                <span id="fuel-dur-val" class="font-black text-[#FF5A1F]">4.0 hrs</span>
+              </div>
+              <input id="fuel-dur-slider" type="range" min="1" max="15" step="0.5" value="4.0" oninput="updateFuelCalculator()" class="w-full accent-[#FF5A1F] h-2 bg-slate-800 rounded-lg cursor-pointer" />
+            </div>
+
+            <!-- Heat Intensity Selector -->
+            <div class="grid grid-cols-3 gap-1.5 no-select">
+              <button onclick="setHeatMode('alpine')" id="heat-alpine" class="heat-btn tap-spring py-2 px-2 rounded-lg text-[11px] font-bold border bg-[#192132] border-white/10 text-slate-300">🏔️ Cool Alps</button>
+              <button onclick="setHeatMode('dubai')" id="heat-dubai" class="heat-btn tap-spring py-2 px-2 rounded-lg text-[11px] font-bold border bg-[#FF5A1F]/20 border-[#FF5A1F] text-white">☀️ Dubai Dawn</button>
+              <button onclick="setHeatMode('extreme')" id="heat-extreme" class="heat-btn tap-spring py-2 px-2 rounded-lg text-[11px] font-bold border bg-[#192132] border-white/10 text-slate-300">🔥 UAE Heat</button>
+            </div>
+          </div>
+
+          <div id="fuel-output-grid" class="grid grid-cols-2 gap-2.5 tabular-nums">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 2x/Week Eccentric Mountain Strength + Built-In Rest/Tempo Timer -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-400">Tue PM & Thu PM • Quad Armor</span>
+              <h2 class="text-[16px] font-black text-white mt-0.5">Eccentric Mountain Strength</h2>
+            </div>
+          </div>
+
+          <!-- Interactive Rest & Eccentric Tempo Timer -->
+          <div class="bg-[#07090D] border border-white/[0.08] rounded-2xl p-3.5 flex items-center justify-between gap-3 no-select">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Rest / Tempo Timer</span>
+              <span id="gym-timer-display" class="text-[28px] font-black font-mono text-white tabular-nums leading-tight">01:30</span>
+              <div class="flex gap-1.5 mt-1">
+                <button onclick="setGymTimer(90)" class="tap-spring px-2 py-0.5 rounded bg-[#192132] text-[10px] font-bold text-slate-300">90s</button>
+                <button onclick="setGymTimer(60)" class="tap-spring px-2 py-0.5 rounded bg-[#192132] text-[10px] font-bold text-slate-300">60s</button>
+                <button onclick="setGymTimer(45)" class="tap-spring px-2 py-0.5 rounded bg-[#192132] text-[10px] font-bold text-slate-300">45s</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleGymTimer()" id="gym-timer-btn" class="tap-spring h-12 px-5 rounded-xl bg-emerald-500 text-slate-950 font-black text-[13px]">Start</button>
+              <button onclick="resetGymTimer()" class="tap-spring h-12 px-3 rounded-xl bg-[#192132] border border-white/10 text-slate-300 font-bold text-[12px]">Reset</button>
+            </div>
+          </div>
+
+          <div id="strength-exercises-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Oman 50K -> Verbier 77K 4 Key Coach Upgrades -->
+        <div class="bg-[#111622] border border-white/[0.08] rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-[14px] font-black text-white">Oman 50K → Verbier 77K Key Upgrades</h3>
+          <div class="space-y-2 text-[12px]">
+            <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06]">
+              <p class="font-bold text-emerald-400">1. Ruthless 60s Aid-Station Pit Stops (Save ~20 min)</p>
+              <p class="text-slate-400 mt-0.5">Pre-pack PF30 gel ziplocks per leg. Swap 490ml Salomon XA Filter flasks without removing your vest.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06]">
+              <p class="font-bold text-purple-400">2. Thursday Run Club Z4 Track Ceiling (Jan–Apr)</p>
+              <p class="text-slate-400 mt-0.5">Cap track intervals at Z4 (162–170 bpm) in cushioned Novablast / Mount to Coast H1 to boost Z2 climbing economy.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06]">
+              <p class="font-bold text-[#FF5A1F]">3. May–June Steep Treadmill Poles + Dawn Heat</p>
+              <p class="text-slate-400 mt-0.5">Transition off hot track onto 16–20% incline treadmill thresholds with poles while Dubai heat expands plasma volume for 2,714m.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06]">
+              <p class="font-bold text-cyan-400">4. High-Flux Fueling (80–90g Carbs/hr)</p>
+              <p class="text-slate-400 mt-0.5">1 PF30 gel every 20 min from minute 20 onward prevents late-race neuromuscular fade on the +1,209m La Chaux wall.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed Native Bottom Tab Bar -->
+    <nav id="app-bottom-nav" class="px-2 pt-2 no-select">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('today')" id="nav-today" class="nav-tab tap-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-[#FF5A1F]">
+          <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span class="text-[11px] font-extrabold tracking-tight">Today</span>
+        </button>
+
+        <button onclick="switchTab('verbier')" id="nav-verbier" class="nav-tab tap-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+          <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+          <span class="text-[11px] font-bold tracking-tight">Verbier 77K</span>
+        </button>
+
+        <button onclick="switchTab('garmin')" id="nav-garmin" class="nav-tab tap-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+          <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span class="text-[11px] font-bold tracking-tight">Garmin</span>
+        </button>
+
+        <button onclick="switchTab('fuel')" id="nav-fuel" class="nav-tab tap-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+          <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span class="text-[11px] font-bold tracking-tight">Fuel & Gym</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== SLIDE-UP BOTTOM SHEET OVERLAY ==================== -->
+  <div id="bottom-sheet-overlay" onclick="if(event.target === this) closeBottomSheet()" class="sheet-backdrop fixed inset-0 z-50 hidden flex-col justify-end">
+    <div class="bottom-sheet-panel w-full max-w-[560px] mx-auto px-5 pt-3">
+      <!-- Native Drag Handle -->
+      <div class="w-10 h-1.5 rounded-full bg-slate-700 mx-auto mb-4"></div>
+      <div id="bottom-sheet-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    // 1. ANCHOR DATES & STORAGE KEY
+    const PLAN_START_ISO = '2026-12-21T00:00:00'; // Mon Dec 21, 2026
+    const RACE_DATE_ISO  = '2027-07-10T09:00:00'; // Sat Jul 10, 2027
+    const STORAGE_KEY    = 'verbier_77k_native_pwa_v1';
+
+    // 2. COMPLETE 29-WEEK (203-DAY) DUBAI-TO-VERBIER TRAINING ENGINE
+    const WEEK_SPECS = [
+      // Phase 1: Post-Oman Rebuild & Aerobic Base (Weeks 1–6)
+      { w: 1,  phase: "Phase 1: Post-Oman Rebuild",         km: 48,  vert: 1200, satLoc: "Wadi Shawka (Dam Loop)",       satKm: 16, satVert: 650,  sunKm: 8,  sunVert: 40,  treadVert: 450 },
+      { w: 2,  phase: "Phase 1: Post-Oman Rebuild",         km: 52,  vert: 1400, satLoc: "Wadi Shawka (Pools & Ridge)",  satKm: 18, satVert: 800,  sunKm: 9,  sunVert: 50,  treadVert: 500 },
+      { w: 3,  phase: "Phase 1: Aerobic Base",              km: 56,  vert: 1650, satLoc: "Hatta Wadi Hub Trails",        satKm: 20, satVert: 950,  sunKm: 10, sunVert: 80,  treadVert: 550 },
+      { w: 4,  phase: "Phase 1: Recovery Deload",           km: 48,  vert: 1250, satLoc: "Mushrif Park Singletrack",     satKm: 16, satVert: 600,  sunKm: 8,  sunVert: 40,  treadVert: 550 },
+      { w: 5,  phase: "Phase 1: Aerobic Base",              km: 62,  vert: 1950, satLoc: "Wadi Shawka Ridge",            satKm: 22, satVert: 1200, sunKm: 11, sunVert: 100, treadVert: 600 },
+      { w: 6,  phase: "Phase 1: Aerobic Base",              km: 66,  vert: 2200, satLoc: "Fujairah Mountain Ridge",      satKm: 24, satVert: 1400, sunKm: 12, sunVert: 120, treadVert: 620 },
+
+      // Phase 2: Vertical Build & Run Club Track Thresholds (Weeks 7–14)
+      { w: 7,  phase: "Phase 2: Vertical & Track Z4",       km: 68,  vert: 2400, satLoc: "Jebel Jais / Wadi Ghalilah",   satKm: 25, satVert: 1550, sunKm: 12, sunVert: 150, treadVert: 650 },
+      { w: 8,  phase: "Phase 2: Vertical & Track Z4",       km: 72,  vert: 2650, satLoc: "Jebel Jais Steep Route (RAK)", satKm: 27, satVert: 1750, sunKm: 13, sunVert: 180, treadVert: 670 },
+      { w: 9,  phase: "Phase 2: Recovery Deload",           km: 56,  vert: 1850, satLoc: "Wadi Shawka Loop",             satKm: 19, satVert: 1100, sunKm: 10, sunVert: 100, treadVert: 600 },
+      { w: 10, phase: "Phase 2: Vertical & Track Z4",       km: 76,  vert: 2950, satLoc: "Fujairah → Shawka Traverse",   satKm: 29, satVert: 1950, sunKm: 14, sunVert: 250, treadVert: 700 },
+      { w: 11, phase: "Phase 2: Vertical & Track Z4",       km: 80,  vert: 3200, satLoc: "Jebel Jais High Trails (RAK)", satKm: 31, satVert: 2150, sunKm: 15, sunVert: 300, treadVert: 700 },
+      { w: 12, phase: "Phase 2: Vertical & Track Z4",       km: 82,  vert: 3400, satLoc: "Wadi Shawka Double Summit",    satKm: 32, satVert: 2300, sunKm: 16, sunVert: 350, treadVert: 700 },
+      { w: 13, phase: "Phase 2: Recovery Deload",           km: 62,  vert: 2150, satLoc: "Hatta Wadi Hub",               satKm: 22, satVert: 1300, sunKm: 11, sunVert: 150, treadVert: 650 },
+      { w: 14, phase: "Phase 2: Vertical & Track Z4",       km: 84,  vert: 3600, satLoc: "Jebel Jais / Wadi Ghalilah",   satKm: 34, satVert: 2450, sunKm: 16, sunVert: 400, treadVert: 700 },
+
+      // Phase 3: Spring Mountain Block (Weeks 15–18)
+      { w: 15, phase: "Phase 3: Spring Mountain Block",     km: 82,  vert: 3500, satLoc: "Fujairah Rugged Peaks",        satKm: 33, satVert: 2350, sunKm: 16, sunVert: 400, treadVert: 700 },
+      { w: 16, phase: "Phase 3: Spring Mountain Block",     km: 88,  vert: 3850, satLoc: "Jebel Jais Steep Climb (RAK)", satKm: 36, satVert: 2600, sunKm: 17, sunVert: 450, treadVert: 750 },
+      { w: 17, phase: "Phase 3: Recovery Deload",           km: 66,  vert: 2400, satLoc: "Wadi Shawka Loop",             satKm: 24, satVert: 1450, sunKm: 12, sunVert: 200, treadVert: 700 },
+      { w: 18, phase: "Phase 3: Spring Mountain Block",     km: 92,  vert: 4200, satLoc: "Wadi Shawka Ultra Loop",       satKm: 38, satVert: 2850, sunKm: 18, sunVert: 550, treadVert: 750 },
+
+      // Phase 4: Peak Alpine & Dubai Dawn Heat Acclimation (Weeks 19–25)
+      { w: 19, phase: "Phase 4: Alpine Peak & Dawn Heat",   km: 90,  vert: 4100, satLoc: "Jebel Jais Dawn Vert Sim",     satKm: 42, satVert: 2700, sunKm: 20, sunVert: 550, treadVert: 750 },
+      { w: 20, phase: "Phase 4: Alpine Peak & Dawn Heat",   km: 95,  vert: 4400, satLoc: "Fujairah Mountain Traverse",   satKm: 44, satVert: 2900, sunKm: 21, sunVert: 650, treadVert: 750 },
+      { w: 21, phase: "Phase 4: Recovery & Plasma Boost",   km: 72,  vert: 2700, satLoc: "Wadi Shawka Dawn Trail",       satKm: 26, satVert: 1600, sunKm: 14, sunVert: 350, treadVert: 700 },
+      { w: 22, phase: "Phase 4: Alpine Peak & Dawn Heat",   km: 98,  vert: 4600, satLoc: "Jebel Jais 46K Rehearsal",     satKm: 46, satVert: 3050, sunKm: 22, sunVert: 700, treadVert: 750 },
+      { w: 23, phase: "Phase 4: Alpine Peak & Dawn Heat",   km: 94,  vert: 4350, satLoc: "Wadi Shawka / Fujairah Ridge", satKm: 42, satVert: 2850, sunKm: 20, sunVert: 650, treadVert: 750 },
+      { w: 24, phase: "Phase 4: PEAK WEEK (102km / 4800m)", km: 102, vert: 4800, satLoc: "Jebel Jais 48K Monster Sim",   satKm: 48, satVert: 3200, sunKm: 22, sunVert: 750, treadVert: 750 },
+      { w: 25, phase: "Phase 4: Final Heavy Alpine Block",  km: 90,  vert: 4100, satLoc: "Jebel Jais Dawn Vert Session", satKm: 40, satVert: 2650, sunKm: 18, sunVert: 600, treadVert: 750 },
+
+      // Phase 5 & 6: Taper, Swiss Acclimation & Race Week (Weeks 26–29)
+      { w: 26, phase: "Phase 5: Pre-Alpine Sharpening",     km: 68,  vert: 2600, satLoc: "Wadi Shawka / Valais Arrival", satKm: 28, satVert: 1550, sunKm: 12, sunVert: 350, treadVert: 600 },
+      { w: 27, phase: "Phase 5: Chamonix/Verbier Altitude", km: 52,  vert: 1850, satLoc: "La Fouly / Champex-Lac 1600m", satKm: 22, satVert: 1100, sunKm: 10, sunVert: 250, treadVert: 420 },
+      { w: 28, phase: "Phase 6: Alpine Taper",              km: 36,  vert: 1150, satLoc: "Verbier / La Chaux Preview",   satKm: 15, satVert: 700,  sunKm: 7,  sunVert: 150, treadVert: 250 },
+      { w: 29, phase: "Phase 6: X-TRAVERSÉE RACE WEEK",     km: 93,  vert: 5350, satLoc: "La Fouly → Verbier (77.3 km)", satKm: 77.3, satVert: 5229, sunKm: 0, sunVert: 0, treadVert: 0 }
+    ];
+
+    function build29WeekPlan() {
+      const trackWorkouts = [
+        "5 × 1,000m @ Z4 Threshold (162–168 bpm, 90s jog)",
+        "4 × 1,200m @ Z4 Threshold (162–168 bpm, 2m jog)",
+        "3 × 2,000m @ Z4 Threshold (160–166 bpm, 2m jog)",
+        "2 × 12 min Continuous Z4 Threshold (162–167 bpm)",
+        "6 × 800m Cruise Intervals @ Z4 (163–169 bpm, 75s jog)",
+        "800m–1200m–1600m–1200m–800m Ladder @ Z4 (162–169 bpm)"
+      ];
+
+      return WEEK_SPECS.map((sp) => {
+        const isRaceWeek = sp.w === 29;
+        const isSwiss = sp.w >= 27;
+        const isTrackBlock = sp.w >= 1 && sp.w <= 18;
+        const isHeatBlock = sp.w >= 19 && sp.w <= 25;
+
+        const remKm = Math.max(0, sp.km - sp.satKm - sp.sunKm);
+        const friKm = isRaceWeek ? 4 : (isTrackBlock ? 6 : 0);
+        const midPool = Math.max(0, remKm - friKm);
+        const tueKm = isRaceWeek ? 6 : Math.max(5, Math.round(midPool * 0.28));
+        const wedKm = isRaceWeek ? 5 : Math.max(8, Math.round(midPool * 0.40));
+        const thuKm = isRaceWeek ? 0 : Math.max(8, Math.round(midPool - tueKm - wedKm));
+
+        const thuVert = isRaceWeek ? 0 : (isTrackBlock ? 15 : Math.max(120, Math.round((sp.vert - sp.satVert - sp.sunVert - sp.treadVert) * 0.85)));
+        const wedVert = isRaceWeek ? 20 : Math.max(15, sp.vert - sp.satVert - sp.sunVert - sp.treadVert - thuVert);
+        const trackRep = trackWorkouts[(sp.w - 1) % trackWorkouts.length];
+
+        const days = [
+          // Mon
+          {
+            day: "Mon",
+            type: "Rest",
+            accent: "#64748B",
+            title: isRaceWeek ? "Rest & UTMB Mandatory Kit Check" : "Complete Rest & Hip/Ankle Mobility",
+            loc: isSwiss ? "La Fouly / Valais, CH" : "Dubai, UAE",
+            km: 0,
+            vert: 0,
+            hr: "Rest (<105 bpm)",
+            dur: "30m Mobility",
+            gear: isRaceWeek ? "Salomon Vest + 2 Headlamps + PF30" : "Foam Roller & Mobility Mat",
+            fuel: isRaceWeek ? "Electrolytes + Carb Top-Up" : "High Protein (1.8g/kg)",
+            prescription: isRaceWeek
+              ? "Zero running. Audit all 10 mandatory UTMB X-Traversée items, test primary + backup headlamps, and pack pre-portioned PF30 gel ziplocks."
+              : "Full running rest after back-to-back weekend vertical. 25 min hip/ankle mobility (90/90 switches, couch stretch, soleus stretch) + 3×45s side planks.",
+            cue: isRaceWeek ? "Verify Col des Chevaux (2,714m) alpine weather forecast." : "Adaptation happens during deep sleep and rest."
+          },
+          // Tue
+          {
+            day: "Tue",
+            type: isRaceWeek ? "Aerobic Z2" : "Treadmill Poles",
+            accent: isRaceWeek ? "#06B6D4" : "#F59E0B",
+            title: isRaceWeek
+              ? "6 km Alpine Shakeout + 4 Strides"
+              : `${sp.w >= 15 ? '18%' : '15–16%'} Incline Treadmill Poles (+${sp.treadVert}m) + PM Gym`,
+            loc: isSwiss ? "La Fouly Valley (1,600m)" : "Gym 18% Incline",
+            km: tueKm,
+            vert: isRaceWeek ? 40 : sp.treadVert,
+            hr: isRaceWeek ? "Z2 (132–144 bpm)" : "Z2–Z3 (145–158 bpm)",
+            dur: isRaceWeek ? "35m" : `${sp.w >= 15 ? '75m' : '60m'} + 40m Gym`,
+            gear: isRaceWeek ? "Mount to Coast H1" : "Carbon Poles + Mount to Coast H1",
+            fuel: isRaceWeek ? "1 × PF30 Gel" : "2 × PF30 + 750ml Precision Hydration",
+            prescription: isRaceWeek
+              ? "5 km relaxed aerobic jog at 1,600m altitude + 4 × 80m strides + 1 km cool-down."
+              : `${sp.w >= 15 ? '75 min' : '60 min'} continuous steep power-hiking with poles at 4.8–5.3 km/h (zero eccentric impact before Thursday track). PM: Eccentric Strength (Spanish squats, Bulgarian split squats, decline step-downs, RDLs).`,
+            cue: isRaceWeek ? "Cap HR under 145 bpm at 1,600m altitude." : "Builds vertical climbing power while keeping legs impact-fresh for Thursday."
+          },
+          // Wed
+          {
+            day: "Wed",
+            type: isRaceWeek ? "Rest" : "Aerobic Z2",
+            accent: "#06B6D4",
+            title: isRaceWeek ? "5 km Easy Flush & Crew Drop-Bags" : `${wedKm} km Flat Road Aerobic Z2`,
+            loc: isSwiss ? "Orsières / La Fouly" : "Al Qudra / Kite Beach",
+            km: wedKm,
+            vert: wedVert,
+            hr: isRaceWeek ? "Z1–Z2 (<140 bpm)" : "Z2 (132–146 bpm)",
+            dur: isRaceWeek ? "30m" : `${Math.round(wedKm * 5.6)}m`,
+            gear: "ASICS Novablast",
+            fuel: isRaceWeek ? "Carb Loading (8g/kg)" : "1–2 × PF30 + 500ml Electrolytes",
+            prescription: isRaceWeek
+              ? "5 km super easy shakeout. Begin 48-hour carbohydrate loading and pack crew bags for Bourg-St-Pierre, Cabane Brunet, Lourtier & La Chaux."
+              : `${wedKm} km flat aerobic cruise at 5:25–5:45/km. Keep heart rate strictly in Zone 2 (132–146 bpm) so you arrive fresh for Thursday Run Club.`,
+            cue: isRaceWeek ? "Stay off your feet as much as possible." : "Conversational aerobic pace—never push into Z3."
+          },
+          // Thu
+          {
+            day: "Thu",
+            type: isRaceWeek ? "Rest" : (isTrackBlock ? "Track Z4" : "Treadmill Poles"),
+            accent: isRaceWeek ? "#64748B" : (isTrackBlock ? "#A855F7" : "#F59E0B"),
+            title: isRaceWeek
+              ? "Bib Pickup, Gear Inspection & Rest"
+              : (isTrackBlock
+                  ? `Run Club Track: ${trackRep}`
+                  : `${thuKm} km Steep Incline Threshold Intervals (Dawn Heat)`),
+            loc: isSwiss ? "Verbier Race Village" : (isTrackBlock ? "Run Club Track" : "Gym 18% Incline"),
+            km: thuKm,
+            vert: thuVert,
+            hr: isRaceWeek ? "Rest" : (isTrackBlock ? "Track Z4 (162–170 bpm)" : "Z4 Uphill (160–168 bpm)"),
+            dur: isRaceWeek ? "Rest" : `${Math.round(thuKm * 5.2)}m`,
+            gear: isTrackBlock ? "ASICS Novablast / Mount to Coast H1" : "Carbon Poles + PF30",
+            fuel: isRaceWeek ? "Carb Load + 1,000mg Na" : "2 × PF30 + 750ml Electrolytes",
+            prescription: isRaceWeek
+              ? "Collect bib, pass UTMB compulsory kit check, elevate legs, and review checkpoint splits."
+              : (isTrackBlock
+                  ? `3 km warm-up + drills → ${trackRep} → 2 km cool-down. Wear cushioned Novablast or Mount to Coast H1 (no spikes) and cap effort strictly at Z4 Threshold (162–170 bpm).`
+                  : `Transitioned off hot flat track for Peak Alpine specificity: 2.5 km warm-up → 5 × 6 min steep uphill threshold at 16–20% grade with poles (160–168 bpm, 2m easy recovery) → 2 km cool-down.`),
+            cue: isRaceWeek ? "Early dinner & hydration prep." : (isTrackBlock ? "Raises VO2 ceiling so Z2 climbing pace feels effortless." : "Protects knees during 90–102 km peak weeks while simulating 2,700m passes.")
+          },
+          // Fri
+          {
+            day: "Fri",
+            type: isRaceWeek ? "Aerobic Z2" : (isTrackBlock ? "Aerobic Z2" : "Rest"),
+            accent: isTrackBlock || isRaceWeek ? "#06B6D4" : "#64748B",
+            title: isRaceWeek
+              ? "20-Min Pre-Race Shakeout + 3 Strides"
+              : (isTrackBlock ? `${friKm} km Recovery Shakeout + 6 Strides` : "Complete Rest & Mountain Fuel Prep"),
+            loc: isSwiss ? "La Fouly (1,600m)" : "Kite Beach",
+            km: friKm,
+            vert: isRaceWeek ? 60 : 15,
+            hr: isRaceWeek || isTrackBlock ? "Z1 Recovery (<136 bpm)" : "Rest",
+            dur: isRaceWeek ? "20m" : (isTrackBlock ? "38m" : "Rest"),
+            gear: "Mount to Coast H1 + Salomon XA Filter",
+            fuel: "High-Carb Dinner + 1,000mg Sodium",
+            prescription: isRaceWeek
+              ? "15 min very easy trail jog with poles strapped to vest + 3 × 60m strides. Prep race vest, 490ml Salomon XA Filter flasks, and breakfast before 20:30 sleep."
+              : (isTrackBlock
+                  ? `${friKm} km ultra-easy recovery flush (<136 bpm) after Thursday track + 6 × 80m strides. Pre-pack PF30 gel ziplocks for Saturday's mountain run.`
+                  : "Complete rest from running. Hydrate with 1,000mg sodium and pre-pack PF30 gels for Saturday's mountain long run."),
+            cue: isRaceWeek ? "Trust your 29 weeks of preparation!" : "Keep HR strictly under 136 bpm to save glycogen for Saturday."
+          },
+          // Sat
+          {
+            day: "Sat",
+            type: isRaceWeek ? "RACE DAY" : "Mountain Trail",
+            accent: "#FF5A1F",
+            title: isRaceWeek
+              ? "VERBIER X-TRAVERSÉE 77K (+5,229m D+)"
+              : `${sp.satKm} km Mountain Long Run (+${sp.satVert}m D+)`,
+            loc: sp.satLoc,
+            km: sp.satKm,
+            vert: sp.satVert,
+            hr: isRaceWeek ? "Z2–Z3 Alpine (144–156 bpm)" : "Z2–Z3 (140–155 bpm)",
+            dur: isRaceWeek ? "13h15m Target" : `${(sp.satKm * 7.6 / 60).toFixed(1)} hrs`,
+            gear: "Mount to Coast H1 + Poles + Salomon XA Filter",
+            fuel: "85–90g Carbs/hr (PF30 every 20m) + 650–800mg Na/hr",
+            prescription: isRaceWeek
+              ? "09:00 Start in La Fouly! 1) Km 0–15 (Col des Chevaux 2,714m): Cap HR <=155 bpm at altitude. 2) Aid Stations: Strict <60s flask swaps. 3) Km 53.5–64.8 (-1,575m to Lourtier): High 180+ spm cadence—zero quad braking. 4) Km 64.8–70.8 (+1,209m La Chaux wall): Caffeine boost + pole rhythm. 5) Km 70.8–77.3: Fast finish into Verbier!"
+              : `${sp.satKm} km rugged mountain trail with +${sp.satVert}m D+. Power-hike steep pitches >15% with poles; spin light 180+ spm cadence on rocky descents. Practice <60s flask swaps and 85g/hr PF30 fueling.`,
+            cue: isRaceWeek ? "Controlled climbs, fast descents, ruthless 60s aid stops!" : "Every rocky descent prepares your quads for the -1,575m Lourtier drop."
+          },
+          // Sun
+          {
+            day: "Sun",
+            type: isRaceWeek ? "Rest" : "Mountain Trail",
+            accent: isRaceWeek ? "#10B981" : "#FF5A1F",
+            title: isRaceWeek
+              ? "X-Traversée Finisher Recovery"
+              : `${sp.sunKm} km Back-to-Back Fatigued Run`,
+            loc: isSwiss ? "Verbier, CH" : "Wadi Shawka / Al Qudra",
+            km: sp.sunKm,
+            vert: sp.sunVert,
+            hr: isRaceWeek ? "Recovery" : "Z2 (132–145 bpm)",
+            dur: isRaceWeek ? "Walk" : `${Math.round(sp.sunKm * 6.4)}m`,
+            gear: "Mount to Coast H1 / Novablast",
+            fuel: "Protein Recovery Shake + Electrolytes",
+            prescription: isRaceWeek
+              ? "20 min easy walk in Verbier, celebrate your X-Traversée finish, and sync your Garmin watch to review all 9 checkpoint splits!"
+              : `${sp.sunKm} km steady Zone 2 run on pre-fatigued quads to build late-race endurance for Km 55–77 of Verbier.`,
+            cue: isRaceWeek ? "Félicitations Ultra Finisher!" : "Keep effort strictly conversational—never force pace on Sunday."
+          }
+        ];
+
+        return {
+          week: sp.w,
+          phase: sp.phase,
+          plannedKm: sp.km,
+          plannedVert: sp.vert,
+          days
+        };
+      });
+    }
+
+    const PLAN_DATA = build29WeekPlan();
+
+    // 3. VERBIER X-TRAVERSÉE 77.3 KM COURSE DATA
+    const VERBIER_CP = [
+      { name: "La Fouly (Start)", km: 0.0, alt: 1600, segVert: 0, crew: false, frac: 0.000, note: "09:00 Start. Controlled Z2/low Z3—save matches for 2,714m." },
+      { name: "Col Fenêtre", km: 9.4, alt: 2698, segVert: 1090, crew: false, frac: 0.146, note: "Steep +1,090m climb to Swiss/Italian border. Poles out, cap HR <=155." },
+      { name: "Grand St-Bernard", km: 12.4, alt: 2473, segVert: 60, crew: false, frac: 0.186, note: "Hospice checkpoint. Fast <60s flask refill + 1 PF30 gel." },
+      { name: "Col des Chevaux", km: 14.7, alt: 2714, segVert: 265, crew: false, frac: 0.230, note: "Highest pass on course (2,714m). Technical rocky descent follows." },
+      { name: "Bourg-St-Pierre", km: 26.6, alt: 1632, segVert: 120, crew: true, frac: 0.348, note: "CREW HUB 1. Swap pre-loaded Salomon flasks + 6 PF30 gels (<2 min)." },
+      { name: "Cabane de Mille", km: 38.3, alt: 2473, segVert: 1085, crew: false, frac: 0.518, note: "Sustained +1,085m climb. Stay strict on 20-min gel timer." },
+      { name: "Cabane Brunet", km: 46.0, alt: 2103, segVert: 190, crew: true, frac: 0.608, note: "CREW HUB 2. Warm broth/solids if needed, check poles & headlamp." },
+      { name: "Col Termin / Panossière", km: 53.5, alt: 2648, segVert: 902, crew: false, frac: 0.718, note: "Glacier moraine pass (+902m). Prepare quads for massive drop next." },
+      { name: "Lourtier", km: 64.8, alt: 1070, segVert: 45, crew: true, frac: 0.828, note: "CREW HUB 3 after -1,578m drop! Double caffeine + gear check." },
+      { name: "La Chaux", km: 70.8, alt: 2260, segVert: 1209, crew: true, frac: 0.936, note: "CREW HUB 4 after brutal +1,209m wall. Stow poles, fly to Verbier!" },
+      { name: "Verbier (Finish)", km: 77.3, alt: 1500, segVert: 258, crew: false, frac: 1.000, note: "Fast rolling descent into Verbier center. Finish strong!" }
+    ];
+
+    const COMPULSORY_KIT = [
+      { id: "k1", title: "Waterproof Hooded Jacket (≥10,000 Schmerber)", desc: "Taped seams, breathable membrane." },
+      { id: "k2", title: "Waterproof Overpants (≥10,000 Schmerber)", desc: "Mandatory for 2,714m alpine passes." },
+      { id: "k3", title: "2 Working Headlamps + Spare Cells", desc: "Primary ≥200 lumens + backup headlamp tested." },
+      { id: "k4", title: "Warm Long-Sleeve Second Layer (≥180g)", desc: "Thermal/merino layer worn under shell." },
+      { id: "k5", title: "Warm Hat/Buff + Waterproof Gloves", desc: "Essential for sub-zero windchill on ridges." },
+      { id: "k6", title: "Minimum 1.5L Water Capacity", desc: "2 × 490ml Salomon XA Filter + 1 × 500ml spare flask." },
+      { id: "k7", title: "800 kcal Emergency Reserve Food", desc: "Separate from active hourly PF30 race gels." },
+      { id: "k8", title: "Survival Blanket (1.40m × 2.00m) + Whistle", desc: "Accessible without emptying race vest." },
+      { id: "k9", title: "Self-Adhesive Elastic Bandage (100×6 cm)", desc: "For ankle strapping or emergency compression." },
+      { id: "k10", title: "Charged Phone (Roaming + LiveTrail) & Cup", desc: "Plus powerbank cable + 15cl reusable cup." }
+    ];
+
+    const STRENGTH_EXERCISES = [
+      { name: "Spanish Squats (Heavy Band / Strap)", sets: "4 × 12 Reps", tempo: "4s Lower • 2s Iso Hold", cue: "Bulletproofs patellar tendons for -5,529m alpine descent." },
+      { name: "Heavy Bulgarian Split Squats", sets: "4 × 8 Reps / leg", tempo: "4s Lower • Explosive Drive", cue: "Single-leg quad braking power for the -1,578m Lourtier drop." },
+      { name: "Decline Eccentric Step-Downs (25cm)", sets: "3 × 10 Reps / leg", tempo: "4s Controlled Descent", cue: "Directly mimics technical rocky steps from Col des Chevaux." },
+      { name: "Single-Leg Romanian Deadlifts (RDLs)", sets: "3 × 8 Reps / leg", tempo: "3s Lower • Neutral Spine", cue: "Glute & hamstring power for +1,209m La Chaux wall." },
+      { name: "Weighted Calf Raises & Tibialis Raises", sets: "3 × 15 Reps each", tempo: "3s Lower • 1s Peak Squeeze", cue: "Soleus & shin endurance for steep 20%+ pole climbing." }
+    ];
+
+    // 4. PERSISTENT STATE
+    let state = {
+      activeTab: 'today',
+      selectedWeek: 1,
+      selectedDayIdx: null,
+      heatMode: 'dubai',
+      selectedCpIdx: 3, // Col des Chevaux default
+      logs: {},          // "w1-d0": { done, synced, actualKm, actualVert, avgHr, notes, garminTitle }
+      garminFeed: [],
+      kit: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function triggerHaptic(ms = 12) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    // 5. DATE HELPERS
+    function getDayDate(weekNum, dayIdx) {
+      const start = new Date(PLAN_START_ISO);
+      return new Date(start.getTime() + ((weekNum - 1) * 7 + dayIdx) * 86400000);
+    }
+
+    function fmtShortDate(dt) {
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function fmtISODate(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentPlanWeek() {
+      const now = new Date();
+      const start = new Date(PLAN_START_ISO);
+      if (now < start) return 1;
+      const w = Math.floor((now - start) / (7 * 86400000)) + 1;
+      return Math.min(29, Math.max(1, w));
+    }
+
+    function updateHeaderTelemetry() {
+      const now = new Date();
+      const race = new Date(RACE_DATE_ISO);
+      const daysLeft = Math.max(0, Math.ceil((race - now) / 86400000));
+      document.getElementById('header-countdown').textContent = `${daysLeft}d to Race`;
+
+      // Compute completion streak
+      let streak = 0;
+      const allKeys = [];
+      PLAN_DATA.forEach(w => w.days.forEach((_, i) => allKeys.push(`w${w.week}-d${i}`)));
+      let lastDoneIdx = -1;
+      allKeys.forEach((k, idx) => { if (state.logs[k]?.done) lastDoneIdx = idx; });
+      if (lastDoneIdx >= 0) {
+        for (let i = lastDoneIdx; i >= 0; i--) {
+          if (state.logs[allKeys[i]]?.done) streak++;
+          else break;
+        }
+      }
+      document.getElementById('header-streak-pill').textContent = `🔥 ${streak}`;
+    }
+
+    // 6. NATIVE TOP FLOATING TOAST
+    let toastTimer = null;
+    function showToast(msg, color = 'emerald') {
+      triggerHaptic(14);
+      const toast = document.getElementById('native-toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${color === 'cyan' ? 'bg-cyan-400' : color === 'blaze' ? 'bg-[#FF5A1F]' : 'bg-emerald-400'}`;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // 7. BOTTOM TAB NAVIGATION
+    function switchTab(tab) {
+      triggerHaptic(8);
+      state.activeTab = tab;
+      saveState();
+
+      ['today', 'verbier', 'garmin', 'fuel'].forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          nav.classList.add('text-[#FF5A1F]');
+          nav.classList.remove('text-slate-400');
+        } else {
+          view.classList.add('hidden');
+          nav.classList.remove('text-[#FF5A1F]');
+          nav.classList.add('text-slate-400');
+        }
+      });
+
+      document.getElementById('app-scroll-container').scrollTop = 0;
+
+      if (tab === 'verbier') renderVerbierView();
+      if (tab === 'garmin') renderGarminView();
+      if (tab === 'fuel') renderFuelAndGymView();
+    }
+
+    // 8. RENDER VIEW 1: TODAY & WEEKLY MICROCYCLE
+    function renderTodayView() {
+      const weekObj = PLAN_DATA[state.selectedWeek - 1];
+      const dStart = fmtShortDate(getDayDate(weekObj.week, 0));
+      const dEnd = fmtShortDate(getDayDate(weekObj.week, 6));
+
+      // Week dropdown
+      const sel = document.getElementById('week-select');
+      sel.innerHTML = PLAN_DATA.map(w => `<option value="${w.week}" ${w.week === state.selectedWeek ? 'selected' : ''}>Week ${w.week} of 29</option>`).join('');
+      document.getElementById('week-phase-pill').textContent = `${weekObj.phase} • ${dStart}–${dEnd}`;
+
+      // Calculate weekly actual vs planned
+      let actualKm = 0, actualVert = 0, doneCount = 0;
+      weekObj.days.forEach((d, idx) => {
+        const log = state.logs[`w${weekObj.week}-d${idx}`];
+        if (log?.done) {
+          doneCount++;
+          actualKm += (log.actualKm !== undefined && log.actualKm !== '' && log.actualKm !== null) ? Number(log.actualKm) : d.km;
+          actualVert += (log.actualVert !== undefined && log.actualVert !== '' && log.actualVert !== null) ? Number(log.actualVert) : d.vert;
+        }
+      });
+
+      const distPct = Math.min(100, Math.round((actualKm / Math.max(1, weekObj.plannedKm)) * 100));
+      const vertPct = Math.min(100, Math.round((actualVert / Math.max(1, weekObj.plannedVert)) * 100));
+
+      document.getElementById('wk-dist-text').textContent = `${actualKm.toFixed(1)} / ${weekObj.plannedKm} km`;
+      document.getElementById('wk-dist-bar').style.width = `${distPct}%`;
+      document.getElementById('wk-vert-text').textContent = `${Math.round(actualVert).toLocaleString()} / ${weekObj.plannedVert.toLocaleString()}m`;
+      document.getElementById('wk-vert-bar').style.width = `${vertPct}%`;
+
+      // Determine Spotlight Day (selected day or first incomplete workout in week)
+      let spotIdx = state.selectedDayIdx;
+      if (spotIdx === null || spotIdx === undefined) {
+        const firstOpen = weekObj.days.findIndex((_, i) => !state.logs[`w${weekObj.week}-d${i}`]?.done);
+        spotIdx = firstOpen >= 0 ? firstOpen : 5; // Default Saturday if all done
+      }
+
+      // Render 7-Day Horizontal Strip (M T W T F S S)
+      const stripLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      document.getElementById('day-strip-container').innerHTML = weekObj.days.map((d, idx) => {
+        const dt = getDayDate(weekObj.week, idx);
+        const log = state.logs[`w${weekObj.week}-d${idx}`];
+        const isDone = !!log?.done;
+        const isTrack = d.type === 'Track Z4';
+        const isSelected = idx === spotIdx;
+
+        return `
+          <button onclick="focusDayCard(${idx})" class="tap-spring flex flex-col items-center justify-center py-2 rounded-xl border tabular-nums transition ${isSelected ? 'bg-[#192132] border-[#FF5A1F] ring-1 ring-[#FF5A1F]/50' : 'bg-[#07090D]/65 border-white/[0.06]'}">
+            <span class="text-[10px] font-bold ${isSelected ? 'text-[#FF5A1F]' : 'text-slate-400'}">${stripLetters[idx]}</span>
+            <span class="text-[13px] font-black text-white mt-0.5">${dt.getDate()}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-1 ${isDone ? 'bg-emerald-400' : (isTrack ? 'bg-purple-400' : 'bg-transparent')}"></span>
+          </button>
+        `;
+      }).join('');
+
+      // Render "UP NEXT / TODAY" Spotlight Hero Card
+      const spotDay = weekObj.days[spotIdx];
+      const spotKey = `w${weekObj.week}-d${spotIdx}`;
+      const spotLog = state.logs[spotKey] || {};
+      const spotDate = fmtShortDate(getDayDate(weekObj.week, spotIdx));
+
+      document.getElementById('spotlight-container').innerHTML = `
+        <div class="bg-gradient-to-br from-[#192132] via-[#111622] to-[#111622] border border-white/15 rounded-2xl p-4 shadow-xl space-y-3.5 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF5A1F] text-white">Up Next • ${spotDay.day} ${spotDate}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border" style="background:${spotDay.accent}20; color:${spotDay.accent}; border-color:${spotDay.accent}50">${spotDay.type}</span>
+              ${spotLog.synced ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">⌚ GARMIN</span>` : ''}
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-[17px] font-black text-white leading-snug tracking-tight">${spotDay.title}</h2>
+            <p class="text-[12px] text-slate-300 mt-1 flex items-center gap-1.5">
+              <span>📍 ${spotDay.loc}</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-cyan-300 font-semibold">${spotDay.hr}</span>
+            </p>
+          </div>
+
+          <!-- Telemetry Pills -->
+          <div class="grid grid-cols-3 gap-2 tabular-nums">
+            <div class="bg-[#07090D]/80 border border-white/[0.07] rounded-xl px-2.5 py-2">
+              <span class="text-[10px] text-slate-400 font-semibold block">Distance</span>
+              <span class="text-[14px] font-black text-white">${spotDay.km > 0 ? spotDay.km + ' km' : 'Rest'}</span>
+            </div>
+            <div class="bg-[#07090D]/80 border border-white/[0.07] rounded-xl px-2.5 py-2">
+              <span class="text-[10px] text-slate-400 font-semibold block">Vert Gain</span>
+              <span class="text-[14px] font-black text-amber-400">+${spotDay.vert}m</span>
+            </div>
+            <div class="bg-[#07090D]/80 border border-white/[0.07] rounded-xl px-2.5 py-2">
+              <span class="text-[10px] text-slate-400 font-semibold block">Duration</span>
+              <span class="text-[14px] font-black text-slate-200">${spotDay.dur}</span>
+            </div>
+          </div>
+
+          <!-- Thumb-Sized Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-0.5 no-select">
+            <button onclick="toggleComplete('${spotKey}')" class="tap-spring h-12 rounded-xl font-extrabold text-[13px] flex items-center justify-center gap-1.5 transition ${spotLog.done ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20'}">
+              <span>${spotLog.done ? '✓ Completed' : '✓ Complete'}</span>
+            </button>
+            <button onclick="openWorkoutSheet('${spotKey}')" class="tap-spring h-12 rounded-xl bg-[#192132] hover:bg-slate-800 border border-white/15 text-white font-extrabold text-[13px] flex items-center justify-center gap-1.5">
+              <span>Details & Log</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Render All 7 Day Cards
+      document.getElementById('week-cards-list').innerHTML = weekObj.days.map((d, idx) => {
+        const key = `w${weekObj.week}-d${idx}`;
+        const log = state.logs[key] || {};
+        const dt = fmtShortDate(getDayDate(weekObj.week, idx));
+        const dispKm = (log.actualKm !== undefined && log.actualKm !== '' && log.actualKm !== null) ? Number(log.actualKm).toFixed(1) : d.km;
+        const dispVert = (log.actualVert !== undefined && log.actualVert !== '' && log.actualVert !== null) ? Math.round(Number(log.actualVert)) : d.vert;
+
+        return `
+          <div id="day-card-${idx}" data-key="${key}" class="swipe-card relative overflow-hidden rounded-2xl bg-[#111622] border ${log.done ? 'border-emerald-500/35' : 'border-white/[0.08]'} transition-transform duration-150">
+            <!-- Left Color-Coded Vertical Accent Bar -->
+            <div class="absolute left-0 top-0 bottom-0 w-1.5" style="background:${log.done ? '#10B981' : d.accent}"></div>
+
+            <div class="pl-4 pr-3.5 py-3.5 flex items-center justify-between gap-3">
+              <!-- Main Tappable Area Opens Bottom Sheet -->
+              <div onclick="openWorkoutSheet('${key}')" class="flex-1 min-w-0 cursor-pointer">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-slate-400 tabular-nums">${d.day} • ${dt}</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${d.accent}20; color:${d.accent}">${d.type}</span>
+                  ${log.synced ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">⌚ GARMIN</span>` : ''}
+                </div>
+                <h3 class="text-[14px] font-extrabold mt-1 leading-snug ${log.done ? 'text-emerald-300' : 'text-white'}">${d.title}</h3>
+                <div class="flex items-center gap-2.5 mt-1.5 text-[11px] font-semibold text-slate-400 tabular-nums flex-wrap">
+                  <span>📍 ${d.loc}</span>
+                  ${d.km > 0 || log.actualKm ? `<span class="text-slate-200 font-bold">${dispKm} km</span>` : ''}
+                  ${d.vert > 0 || log.actualVert ? `<span class="text-amber-400 font-bold">+${dispVert}m</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Big Native Circular Check Ring (48px Touch Target) -->
+              <button onclick="toggleComplete('${key}', this)" aria-label="Complete workout" class="tap-spring w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition ${log.done ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25' : 'bg-[#192132] border-2 border-slate-700 text-transparent hover:border-slate-500'}">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      attachCardSwipeGestures();
+    }
+
+    function selectWeek(w) {
+      triggerHaptic(10);
+      state.selectedWeek = Math.min(29, Math.max(1, w));
+      state.selectedDayIdx = null;
+      saveState();
+      renderTodayView();
+    }
+
+    function changeWeek(delta) {
+      selectWeek(state.selectedWeek + delta);
+    }
+
+    function jumpToCurrentWeek() {
+      selectWeek(getCurrentPlanWeek());
+      showToast(`Jumped to Week ${state.selectedWeek}`, 'blaze');
+    }
+
+    function focusDayCard(idx) {
+      triggerHaptic(8);
+      state.selectedDayIdx = idx;
+      renderTodayView();
+      const card = document.getElementById(`day-card-${idx}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('pulse-target');
+        setTimeout(() => card.classList.remove('pulse-target'), 950);
+      }
+    }
+
+    function toggleComplete(key, btnEl = null) {
+      if (!state.logs[key]) state.logs[key] = {};
+      const nextDone = !state.logs[key].done;
+      state.logs[key].done = nextDone;
+
+      const [wPart, dPart] = key.split('-');
+      const dObj = PLAN_DATA[Number(wPart.replace('w', '')) - 1].days[Number(dPart.replace('d', ''))];
+
+      if (btnEl && nextDone) {
+        btnEl.classList.add('check-pop');
+      }
+
+      saveState();
+      updateHeaderTelemetry();
+      renderTodayView();
+
+      if (nextDone) {
+        const kmVal = state.logs[key].actualKm || dObj.km;
+        showToast(kmVal > 0 ? `Workout Logged +${kmVal} km` : `Rest & Mobility Completed`, 'emerald');
+      }
+    }
+
+    // 9. TOUCH SWIPE GESTURES (WEEK SWIPE & CARD RIGHT-SWIPE TO COMPLETE)
+    function attachWeekSwipeGesture() {
+      const zone = document.getElementById('week-swipe-zone');
+      let startX = 0, startY = 0;
+      zone.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      zone.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) changeWeek(1);
+          else changeWeek(-1);
+        }
+      }, { passive: true });
+    }
+
+    function attachCardSwipeGestures() {
+      document.querySelectorAll('.swipe-card').forEach((card) => {
+        let startX = 0, startY = 0, curX = 0;
+        card.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          curX = 0;
+        }, { passive: true });
+
+        card.addEventListener('touchmove', (e) => {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (dx > 12 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            curX = Math.min(85, dx);
+            card.style.transform = `translateX(${curX}px)`;
+          }
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+          card.style.transform = 'translateX(0px)';
+          if (curX >= 68) {
+            const key = card.getAttribute('data-key');
+            toggleComplete(key);
+          }
+          curX = 0;
+        });
+      });
+    }
+
+    // 10. SLIDE-UP BOTTOM SHEETS (WORKOUT DETAILS & LOGGING, QUICK LOG, INSTALL GUIDE)
+    function openBottomSheet(html) {
+      triggerHaptic(10);
+      document.getElementById('bottom-sheet-body').innerHTML = html;
+      const overlay = document.getElementById('bottom-sheet-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeBottomSheet() {
+      const overlay = document.getElementById('bottom-sheet-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function openWorkoutSheet(key) {
+      const [wPart, dPart] = key.split('-');
+      const wNum = Number(wPart.replace('w', ''));
+      const dIdx = Number(dPart.replace('d', ''));
+      const d = PLAN_DATA[wNum - 1].days[dIdx];
+      const log = state.logs[key] || {};
+      const dt = fmtShortDate(getDayDate(wNum, dIdx));
+
+      openBottomSheet(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-extrabold text-[#FF5A1F]">Week ${wNum} • ${d.day}, ${dt}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${d.accent}20; color:${d.accent}">${d.type}</span>
+              </div>
+              <h3 class="text-[18px] font-black text-white mt-1 leading-snug">${d.title}</h3>
+              <p class="text-[12px] text-slate-400">📍 ${d.loc}</p>
+            </div>
+            <button onclick="closeBottomSheet()" class="w-9 h-9 rounded-full bg-[#192132] text-slate-300 font-bold flex items-center justify-center shrink-0">✕</button>
+          </div>
+
+          <!-- Telemetry Grid -->
+          <div class="grid grid-cols-3 gap-2 tabular-nums">
+            <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Distance</span>
+              <span class="text-[14px] font-black text-white">${d.km} km</span>
+            </div>
+            <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Vert Gain</span>
+              <span class="text-[14px] font-black text-amber-400">+${d.vert}m</span>
+            </div>
+            <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-2.5">
+              <span class="text-[10px] text-slate-400 block">Target HR</span>
+              <span class="text-[13px] font-black text-cyan-300 truncate block">${d.hr}</span>
+            </div>
+          </div>
+
+          <!-- Coach Prescription & Gear -->
+          <div class="bg-[#07090D] border border-white/[0.07] rounded-2xl p-3.5 space-y-2.5 text-[13px]">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400 block">Coach Prescription</span>
+              <p class="text-slate-100 mt-0.5 leading-relaxed">${d.prescription}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/[0.06] text-[12px]">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-slate-400 block">Gear Setup</span>
+                <span class="text-slate-200 font-semibold">${d.gear}</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase text-emerald-400 block">Fueling</span>
+                <span class="text-slate-200 font-semibold">${d.fuel}</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FF5A1F]/10 border border-[#FF5A1F]/25 text-[12px] text-amber-200">
+              <strong>Coach Cue:</strong> ${d.cue}
+            </div>
+          </div>
+
+          <!-- Log Actuals Form (16px inputs prevent iOS Safari auto-zoom) -->
+          <div class="bg-[#07090D] border border-white/[0.08] rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300">Log Actual Telemetry</span>
+              <button onclick="exportSingleTCX('${key}')" class="text-[11px] font-bold text-cyan-400 underline">Export .TCX to Garmin</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">Actual km</label>
+                <input id="sheet-km" type="number" step="0.1" value="${log.actualKm ?? ''}" placeholder="${d.km}" class="w-full h-11 bg-[#192132] border border-white/10 rounded-xl px-3 text-white font-bold tabular-nums focus:border-[#FF5A1F] focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">Actual D+ (m)</label>
+                <input id="sheet-vert" type="number" step="10" value="${log.actualVert ?? ''}" placeholder="${d.vert}" class="w-full h-11 bg-[#192132] border border-white/10 rounded-xl px-3 text-white font-bold tabular-nums focus:border-[#FF5A1F] focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">Avg HR</label>
+                <input id="sheet-hr" type="number" value="${log.avgHr ?? ''}" placeholder="144" class="w-full h-11 bg-[#192132] border border-white/10 rounded-xl px-3 text-white font-bold tabular-nums focus:border-[#FF5A1F] focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Session Notes & RPE</label>
+              <input id="sheet-notes" type="text" value="${log.notes ?? ''}" placeholder="Felt strong, 85g carbs/hr zero GI issues..." class="w-full h-11 bg-[#192132] border border-white/10 rounded-xl px-3 text-white focus:border-[#FF5A1F] focus:outline-none" />
+            </div>
+
+            <button onclick="saveWorkoutSheet('${key}')" class="tap-spring w-full h-12 rounded-xl bg-emerald-500 text-slate-950 font-black text-[14px] shadow-lg shadow-emerald-500/20">
+              ✓ Save & Mark Completed
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveWorkoutSheet(key) {
+      if (!state.logs[key]) state.logs[key] = {};
+      state.logs[key].actualKm = document.getElementById('sheet-km').value;
+      state.logs[key].actualVert = document.getElementById('sheet-vert').value;
+      state.logs[key].avgHr = document.getElementById('sheet-hr').value;
+      state.logs[key].notes = document.getElementById('sheet-notes').value;
+      state.logs[key].done = true;
+
+      saveState();
+      updateHeaderTelemetry();
+      renderTodayView();
+      closeBottomSheet();
+      showToast("Workout Saved & Completed!", "emerald");
+    }
+
+    function openQuickLogSheet() {
+      const weekObj = PLAN_DATA[state.selectedWeek - 1];
+      const firstOpen = weekObj.days.findIndex((_, i) => !state.logs[`w${weekObj.week}-d${i}`]?.done);
+      const idx = firstOpen >= 0 ? firstOpen : 5;
+      openWorkoutSheet(`w${weekObj.week}-d${idx}`);
+    }
+
+    function openInstallSheet() {
+      openBottomSheet(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[18px] font-black text-white">Install VERBIER 77K on Phone</h3>
+            <button onclick="closeBottomSheet()" class="w-9 h-9 rounded-full bg-[#192132] text-slate-300 font-bold">✕</button>
+          </div>
+          <p class="text-[13px] text-slate-300 leading-relaxed">Save this app directly to your iPhone or Android Home Screen so it launches fullscreen without browser bars and works 100% offline:</p>
+          <div class="space-y-2.5 text-[13px]">
+            <div class="p-3.5 rounded-xl bg-[#07090D] border border-white/[0.08]">
+              <p class="font-extrabold text-[#FF5A1F]">🍎 iPhone (Safari)</p>
+              <p class="text-slate-300 mt-1">1. Tap the <strong class="text-white">Share</strong> icon (square with upward arrow) at the bottom of Safari.<br/>2. Scroll down and tap <strong class="text-white">Add to Home Screen</strong>.<br/>3. Tap <strong class="text-white">Add</strong> — launches with your custom Verbier 77K mountain icon!</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#07090D] border border-white/[0.08]">
+              <p class="font-extrabold text-emerald-400">🤖 Android (Chrome)</p>
+              <p class="text-slate-300 mt-1">1. Tap the <strong class="text-white">⋮ Menu</strong> in the top-right corner.<br/>2. Tap <strong class="text-white">Add to Home screen</strong> or <strong class="text-white">Install app</strong>.</p>
+            </div>
+          </div>
+          <button onclick="closeBottomSheet()" class="tap-spring w-full h-12 rounded-xl bg-[#FF5A1F] text-white font-black text-[14px]">Got It</button>
+        </div>
+      `);
+    }
+
+    // 11. RENDER VIEW 2: VERBIER 77K ELEVATION SVG & SIMULATOR
+    function renderVerbierView() {
+      renderVerbierSVG();
+      updateVerbierSimulator();
+      renderKitChecklist();
+    }
+
+    function renderVerbierSVG() {
+      const svg = document.getElementById('verbier-svg-profile');
+      const W = 360, H = 135, padL = 10, padR = 10, padT = 18, padB = 22;
+      const minAlt = 950, maxAlt = 2850;
+
+      const pts = VERBIER_CP.map((cp) => {
+        const x = padL + (cp.km / 77.3) * (W - padL - padR);
+        const y = padT + (1 - (cp.alt - minAlt) / (maxAlt - minAlt)) * (H - padT - padB);
+        return { x, y, cp };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${H - padB} L${pts[0].x.toFixed(1)},${H - padB} Z`;
+
+      const selCp = VERBIER_CP[state.selectedCpIdx];
+      document.getElementById('svg-cp-readout').textContent = `${selCp.name} • ${selCp.alt}m (Km ${selCp.km})`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="alpGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <path d="${areaPath}" fill="url(#alpGrad)"/>
+        <path d="${linePath}" fill="none" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round"/>
+        ${pts.map((p, idx) => {
+          const isSel = idx === state.selectedCpIdx;
+          const isPeak = p.cp.alt >= 2600;
+          return `
+            <g onclick="selectVerbierCp(${idx})" class="cursor-pointer">
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isSel ? 6 : 4}" fill="${isSel ? '#06B6D4' : (isPeak ? '#F59E0B' : '#FF5A1F')}" stroke="#07090D" stroke-width="1.5"/>
+              ${isPeak || idx === 0 || idx === pts.length - 1 ? `<text x="${p.x.toFixed(1)}" y="${Math.max(11, p.y - 8).toFixed(1)}" font-size="8" font-weight="700" fill="#CBD5E1" text-anchor="middle">${p.cp.alt}m</text>` : ''}
+            </g>
+          `;
+        }).join('')}
+        <text x="${padL}" y="${H - 6}" font-size="9" fill="#94A3B8">0 km La Fouly</text>
+        <text x="${W / 2}" y="${H - 6}" font-size="9" fill="#94A3B8" text-anchor="middle">38.3 km Mille</text>
+        <text x="${W - padR}" y="${H - 6}" font-size="9" fill="#94A3B8" text-anchor="end">77.3 km Verbier</text>
+      `;
+    }
+
+    function selectVerbierCp(idx) {
+      triggerHaptic(8);
+      state.selectedCpIdx = idx;
+      renderVerbierSVG();
+    }
+
+    function updateVerbierSimulator() {
+      const totalMins = parseInt(document.getElementById('verbier-time-slider').value, 10);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      document.getElementById('verbier-target-display').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`;
+
+      // Arrival time from 09:00 start
+      const arrMins = 9 * 60 + totalMins;
+      const arrH = Math.floor(arrMins / 60) % 24;
+      const arrM = arrMins % 60;
+      const arrStr = `${String(arrH).padStart(2, '0')}:${String(arrM).padStart(2, '0')}`;
+      const sunsetMins = 21 * 60 + 22;
+      const beforeSunset = arrMins <= sunsetMins;
+
+      const totalCarbs = Math.round((totalMins / 60) * 85);
+      const pf30Gels = Math.ceil(totalCarbs / 30);
+
+      document.getElementById('verbier-sim-kpis').innerHTML = `
+        <div class="bg-[#07090D] border border-white/[0.06] rounded-xl p-2 text-center">
+          <span class="text-[9px] text-slate-400 uppercase block">Verbier ETA</span>
+          <span class="text-[13px] font-black ${beforeSunset ? 'text-emerald-400' : 'text-amber-400'}">${arrStr}</span>
+          <span class="text-[9px] text-slate-400 block">${beforeSunset ? 'Daylight!' : 'Headlamp'}</span>
+        </div>
+        <div class="bg-[#07090D] border border-white/[0.06] rounded-xl p-2 text-center">
+          <span class="text-[9px] text-slate-400 uppercase block">PF30 Gels</span>
+          <span class="text-[13px] font-black text-white">${pf30Gels} gels</span>
+          <span class="text-[9px] text-slate-400 block">${totalCarbs}g carbs</span>
+        </div>
+        <div class="bg-[#07090D] border border-white/[0.06] rounded-xl p-2 text-center">
+          <span class="text-[9px] text-slate-400 uppercase block">Aid Budget</span>
+          <span class="text-[13px] font-black text-cyan-400">9 min</span>
+          <span class="text-[9px] text-slate-400 block">≤60s / stop</span>
+        </div>
+      `;
+
+      // Checkpoints List
+      document.getElementById('verbier-checkpoints-list').innerHTML = VERBIER_CP.map((cp) => {
+        const elMins = Math.round(totalMins * cp.frac);
+        const eh = Math.floor(elMins / 60);
+        const em = elMins % 60;
+        const clockMins = 9 * 60 + elMins;
+        const ch = Math.floor(clockMins / 60) % 24;
+        const cm = clockMins % 60;
+
+        return `
+          <div class="p-3 rounded-xl bg-[#07090D] border ${cp.crew ? 'border-cyan-500/35' : 'border-white/[0.06]'} space-y-1">
+            <div class="flex items-center justify-between gap-2 tabular-nums">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[13px] font-extrabold text-white">${cp.name}</span>
+                ${cp.crew ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300">CREW HUB</span>` : ''}
+              </div>
+              <span class="text-[12px] font-black text-[#FF5A1F]">${String(ch).padStart(2, '0')}:${String(cm).padStart(2, '0')} <span class="text-slate-400 font-semibold">(+${eh}h${String(em).padStart(2, '0')})</span></span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-amber-400 tabular-nums">
+              <span>Km ${cp.km.toFixed(1)}</span>
+              <span>•</span>
+              <span>Alt ${cp.alt}m</span>
+              ${cp.segVert > 0 ? `<span>• +${cp.segVert}m D+</span>` : ''}
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">${cp.note}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderKitChecklist() {
+      let ready = 0;
+      document.getElementById('kit-checklist-items').innerHTML = COMPULSORY_KIT.map((item) => {
+        const checked = !!state.kit[item.id];
+        if (checked) ready++;
+        return `
+          <div onclick="toggleKitItem('${item.id}')" class="tap-spring p-3 rounded-xl border cursor-pointer flex items-center gap-3 ${checked ? 'bg-emerald-950/25 border-emerald-500/35' : 'bg-[#07090D] border-white/[0.06]'}">
+            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border ${checked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'bg-[#192132] border-slate-700 text-transparent'}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[12px] font-bold ${checked ? 'text-emerald-300' : 'text-white'}">${item.title}</p>
+              <p class="text-[11px] text-slate-400 truncate">${item.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('kit-progress-badge').textContent = `${ready}/10 Ready`;
+    }
+
+    function toggleKitItem(id) {
+      triggerHaptic(10);
+      state.kit[id] = !state.kit[id];
+      saveState();
+      renderKitChecklist();
+    }
+
+    // 12. RENDER VIEW 3: GARMIN SYNC HUB & MACRO SVG PROGRESSION
+    function renderGarminView() {
+      renderMacroSVGChart();
+      renderGarminFeedList();
+    }
+
+    function renderMacroSVGChart() {
+      const svg = document.getElementById('macro-svg-chart');
+      const W = 360, H = 140, padL = 8, padR = 8, padT = 14, padB = 18;
+      const barW = (W - padL - padR) / 29;
+
+      let totalLoggedKm = 0, totalLoggedVert = 0;
+      const weekStats = PLAN_DATA.map((w) => {
+        let doneKm = 0;
+        w.days.forEach((d, idx) => {
+          const log = state.logs[`w${w.week}-d${idx}`];
+          if (log?.done) {
+            const k = (log.actualKm !== undefined && log.actualKm !== '' && log.actualKm !== null) ? Number(log.actualKm) : d.km;
+            const v = (log.actualVert !== undefined && log.actualVert !== '' && log.actualVert !== null) ? Number(log.actualVert) : d.vert;
+            doneKm += k;
+            totalLoggedKm += k;
+            totalLoggedVert += v;
+          }
+        });
+        return { w: w.week, planKm: w.plannedKm, doneKm, vert: w.plannedVert };
+      });
+
+      document.getElementById('macro-total-logged').textContent = `${totalLoggedKm.toFixed(1)} km logged`;
+      document.getElementById('macro-vert-logged').textContent = `+${Math.round(totalLoggedVert).toLocaleString()} m D+`;
+
+      const maxKm = 110, maxVert = 5600;
+      const vertPoints = weekStats.map((s, i) => {
+        const x = padL + i * barW + barW / 2;
+        const y = padT + (1 - s.vert / maxVert) * (H - padT - padB);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      svg.innerHTML = `
+        ${weekStats.map((s, i) => {
+          const x = padL + i * barW + 1.5;
+          const bw = Math.max(3, barW - 3);
+          const pH = (s.planKm / maxKm) * (H - padT - padB);
+          const dH = Math.min(H - padT - padB, (s.doneKm / maxKm) * (H - padT - padB));
+          return `
+            <rect x="${x.toFixed(1)}" y="${(H - padB - pH).toFixed(1)}" width="${bw.toFixed(1)}" height="${pH.toFixed(1)}" rx="2" fill="#1E293B"/>
+            ${dH > 0 ? `<rect x="${x.toFixed(1)}" y="${(H - padB - dH).toFixed(1)}" width="${bw.toFixed(1)}" height="${dH.toFixed(1)}" rx="2" fill="#10B981"/>` : ''}
+          `;
+        }).join('')}
+        <path d="${vertPoints}" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round"/>
+        <text x="${padL}" y="${H - 4}" font-size="8.5" fill="#94A3B8">W1 Dec</text>
+        <text x="${W / 2}" y="${H - 4}" font-size="8.5" fill="#94A3B8" text-anchor="middle">W15 Apr</text>
+        <text x="${W - padR}" y="${H - 4}" font-size="8.5" fill="#94A3B8" text-anchor="end">W29 Jul 10</text>
+      `;
+    }
+
+    function renderGarminFeedList() {
+      document.getElementById('garmin-count-badge').textContent = `${state.garminFeed.length} Activities`;
+      const container = document.getElementById('garmin-feed-list');
+
+      if (state.garminFeed.length === 0) {
+        container.innerHTML = `<p class="text-[12px] text-slate-400 text-center py-4">No Garmin activities synced yet. Upload your CSV/TCX/GPX or tap Load Sample Dec Garmin Log above.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.garminFeed.slice(0, 25).map(act => `
+        <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06] flex items-center justify-between gap-2 tabular-nums">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold text-cyan-400">${act.date} • ${act.type}</span>
+            <p class="text-[13px] font-extrabold text-white truncate">${act.title}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[13px] font-black text-white block">${act.distance} km</span>
+            <span class="text-[11px] font-bold text-amber-400">+${act.ascent}m ${act.avgHr ? '• ' + act.avgHr + 'bpm' : ''}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Garmin CSV / TCX / GPX Parser & Auto-Matcher (±1 Day)
+    function parseCSVRow(line) {
+      const out = [];
+      let cur = '', q = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') q = !q;
+        else if (c === ',' && !q) { out.push(cur.trim()); cur = ''; }
+        else cur += c;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    async function handleGarminUpload(files) {
+      if (!files || !files.length) return;
+      let parsedAll = [];
+
+      for (const f of files) {
+        const txt = await f.text();
+        if (f.name.toLowerCase().endsWith('.csv')) {
+          const lines = txt.split(/\r?\n/).filter(l => l.trim());
+          if (lines.length >= 2) {
+            const hdr = parseCSVRow(lines[0]).map(h => h.toLowerCase());
+            const iType = hdr.findIndex(h => h.includes('activity type'));
+            const iDate = hdr.findIndex(h => h === 'date' || h.includes('date'));
+            const iTitle = hdr.findIndex(h => h === 'title' || h.includes('title'));
+            const iDist = hdr.findIndex(h => h === 'distance' || h.includes('distance'));
+            const iAsc = hdr.findIndex(h => h.includes('ascent'));
+            const iHr = hdr.findIndex(h => h.includes('avg hr'));
+
+            for (let r = 1; r < lines.length; r++) {
+              const cols = parseCSVRow(lines[r]);
+              const dtStr = (cols[iDate] || '').split(' ')[0];
+              if (!dtStr.includes('-')) continue;
+              parsedAll.push({
+                type: cols[iType] || 'Running',
+                date: dtStr,
+                title: cols[iTitle] || 'Garmin Activity',
+                distance: parseFloat((cols[iDist] || '0').replace(/,/g, '')) || 0,
+                ascent: parseFloat((cols[iAsc] || '0').replace(/,/g, '')) || 0,
+                avgHr: parseInt((cols[iHr] || '0').replace(/,/g, ''), 10) || null
+              });
+            }
+          }
+        } else {
+          // Parse TCX or GPX XML
+          const doc = new DOMParser().parseFromString(txt, 'text/xml');
+          const tcxActs = doc.getElementsByTagName('Activity');
+          if (tcxActs.length > 0) {
+            for (const a of tcxActs) {
+              const idNode = a.getElementsByTagName('Id')[0];
+              const dtStr = idNode ? idNode.textContent.slice(0, 10) : fmtISODate(new Date());
+              let meters = 0;
+              for (const lap of a.getElementsByTagName('Lap')) {
+                const dn = lap.getElementsByTagName('DistanceMeters')[0];
+                if (dn) meters += parseFloat(dn.textContent) || 0;
+              }
+              const alts = Array.from(a.getElementsByTagName('AltitudeMeters')).map(n => parseFloat(n.textContent));
+              let asc = 0;
+              for (let i = 1; i < alts.length; i++) if (alts[i] > alts[i - 1]) asc += (alts[i] - alts[i - 1]);
+              const hrs = Array.from(a.getElementsByTagName('HeartRateBpm')).map(n => parseInt(n.getElementsByTagName('Value')[0]?.textContent || '0', 10)).filter(v => v > 0);
+              const avgHr = hrs.length ? Math.round(hrs.reduce((s, x) => s + x, 0) / hrs.length) : null;
+              parsedAll.push({
+                type: a.getAttribute('Sport') || 'Trail Running',
+                date: dtStr,
+                title: f.name.replace(/\.(tcx|xml)$/i, ''),
+                distance: Number((meters / 1000).toFixed(2)),
+                ascent: Math.round(asc),
+                avgHr
+              });
+            }
+          } else {
+            const trkpts = Array.from(doc.getElementsByTagName('trkpt'));
+            if (trkpts.length > 0) {
+              const t0 = trkpts[0].getElementsByTagName('time')[0];
+              const dtStr = t0 ? t0.textContent.slice(0, 10) : fmtISODate(new Date());
+              let distKm = 0, asc = 0;
+              for (let i = 1; i < trkpts.length; i++) {
+                const lat1 = parseFloat(trkpts[i - 1].getAttribute('lat')), lon1 = parseFloat(trkpts[i - 1].getAttribute('lon'));
+                const lat2 = parseFloat(trkpts[i].getAttribute('lat')), lon2 = parseFloat(trkpts[i].getAttribute('lon'));
+                const dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+                distKm += 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                const e1 = trkpts[i - 1].getElementsByTagName('ele')[0], e2 = trkpts[i].getElementsByTagName('ele')[0];
+                if (e1 && e2 && parseFloat(e2.textContent) > parseFloat(e1.textContent)) asc += (parseFloat(e2.textContent) - parseFloat(e1.textContent));
+              }
+              parsedAll.push({
+                type: 'Trail Running',
+                date: dtStr,
+                title: f.name.replace(/\.gpx$/i, ''),
+                distance: Number(distKm.toFixed(2)),
+                ascent: Math.round(asc),
+                avgHr: null
+              });
+            }
+          }
+        }
+      }
+
+      if (parsedAll.length > 0) ingestGarminActivities(parsedAll);
+      else showToast("No valid activities found in file", "blaze");
+    }
+
+    function ingestGarminActivities(list) {
+      const dateMap = {};
+      PLAN_DATA.forEach(w => w.days.forEach((_, i) => {
+        dateMap[fmtISODate(getDayDate(w.week, i))] = { key: `w${w.week}-d${i}`, week: w.week };
+      }));
+
+      let matched = 0, jumpWeek = null;
+      list.forEach((act) => {
+        if (!state.garminFeed.some(x => x.date === act.date && x.title === act.title && x.distance === act.distance)) {
+          state.garminFeed.unshift(act);
+        }
+        let m = dateMap[act.date];
+        if (!m) {
+          const base = new Date(act.date + 'T00:00:00');
+          m = dateMap[fmtISODate(new Date(base.getTime() + 86400000))] || dateMap[fmtISODate(new Date(base.getTime() - 86400000))];
+        }
+        if (m) {
+          matched++;
+          jumpWeek = m.week;
+          const prev = state.logs[m.key] || {};
+          state.logs[m.key] = {
+            ...prev,
+            done: true,
+            synced: true,
+            actualKm: act.distance,
+            actualVert: act.ascent,
+            avgHr: act.avgHr || prev.avgHr || '',
+            garminTitle: act.title
+          };
+        }
+      });
+
+      if (jumpWeek) state.selectedWeek = jumpWeek;
+      saveState();
+      updateHeaderTelemetry();
+      renderTodayView();
+      renderGarminView();
+      showToast(`Garmin Synced ${list.length} Activities (${matched} Matched)`, 'cyan');
+    }
+
+    function loadSampleDecGarminLog() {
+      ingestGarminActivities([
+        { type: "Treadmill Running", date: "2026-12-22", title: "Gym 16% Incline Pole Climb", distance: 6.2, ascent: 465, avgHr: 146 },
+        { type: "Running", date: "2026-12-23", title: "Al Qudra Aerobic Z2", distance: 9.5, ascent: 28, avgHr: 142 },
+        { type: "Running", date: "2026-12-24", title: "Run Club Track 5x1000m Z4", distance: 10.4, ascent: 16, avgHr: 164 },
+        { type: "Running", date: "2026-12-25", title: "Kite Beach Recovery Shakeout", distance: 6.1, ascent: 12, avgHr: 133 },
+        { type: "Trail Running", date: "2026-12-26", title: "Wadi Shawka Dam Loop", distance: 16.4, ascent: 675, avgHr: 148 },
+        { type: "Trail Running", date: "2026-12-27", title: "Wadi Shawka Fatigued Trail", distance: 8.2, ascent: 45, avgHr: 138 }
+      ]);
+    }
+
+    // Export .ICS Calendar & Single .TCX Workout
+    function triggerDownload(filename, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportICS(scope) {
+      const startW = scope === 'block' ? state.selectedWeek : 1;
+      const endW = scope === 'block' ? Math.min(29, state.selectedWeek + 3) : 29;
+      const fmtICS = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+
+      let lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VERBIER 77K Coach//Hugo Piorkowski//EN'];
+      for (let w = startW; w <= endW; w++) {
+        PLAN_DATA[w - 1].days.forEach((d, i) => {
+          const dt = getDayDate(w, i);
+          const nxt = new Date(dt.getTime() + 86400000);
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:verbier77k-w${w}-d${i}@hugo.app`,
+            `DTSTART;VALUE=DATE:${fmtICS(dt)}`,
+            `DTEND;VALUE=DATE:${fmtICS(nxt)}`,
+            `SUMMARY:🏔️ W${w} ${d.title} (${d.km}km / +${d.vert}m)`,
+            `LOCATION:${d.loc}`,
+            `DESCRIPTION:HR: ${d.hr}\\nGear: ${d.gear}\\nFuel: ${d.fuel}\\n${d.prescription}`,
+            'END:VEVENT'
+          );
+        });
+      }
+      lines.push('END:VCALENDAR');
+      const fname = scope === 'block' ? `Verbier77K_W${startW}_W${endW}.ics` : 'Verbier77K_29Week_Plan.ics';
+      triggerDownload(fname, lines.join('\r\n'), 'text/calendar;charset=utf-8');
+      showToast(`Exported ${fname}`, 'cyan');
+    }
+
+    function exportSingleTCX(key) {
+      const [wPart, dPart] = key.split('-');
+      const w = Number(wPart.replace('w', ''));
+      const d = PLAN_DATA[w - 1].days[Number(dPart.replace('d', ''))];
+      const meters = Math.max(1000, Math.round(d.km * 1000));
+      const tcx = `<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Workouts>
+    <Workout Sport="Running">
+      <Name>W${w} ${d.title.slice(0, 26)}</Name>
+      <Step xsi:type="Step_t" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <StepId>1</StepId>
+        <Name>${d.type}</Name>
+        <Duration xsi:type="Distance_t"><Meters>${meters}</Meters></Duration>
+        <Intensity>Active</Intensity>
+      </Step>
+      <Notes>${d.prescription}</Notes>
+    </Workout>
+  </Workouts>
+</TrainingCenterDatabase>`;
+      triggerDownload(`Verbier77K_${key}.tcx`, tcx, 'application/vnd.garmin.tcx+xml');
+      showToast("Garmin .TCX Workout Exported!", "cyan");
+    }
+
+    // 13. RENDER VIEW 4: FUEL CALCULATOR & GYM TIMER
+    function renderFuelAndGymView() {
+      updateFuelCalculator();
+      document.getElementById('strength-exercises-list').innerHTML = STRENGTH_EXERCISES.map(ex => `
+        <div class="p-3 rounded-xl bg-[#07090D] border border-white/[0.06] space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-[13px] font-extrabold text-white">${ex.name}</h4>
+            <span class="text-[11px] font-bold text-purple-400 shrink-0">${ex.sets}</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#FF5A1F]">${ex.tempo}</p>
+          <p class="text-[11px] text-slate-400">${ex.cue}</p>
+        </div>
+      `).join('');
+    }
+
+    function setHeatMode(mode) {
+      triggerHaptic(8);
+      state.heatMode = mode;
+      ['alpine', 'dubai', 'extreme'].forEach((m) => {
+        const btn = document.getElementById(`heat-${m}`);
+        if (m === mode) {
+          btn.classList.add('bg-[#FF5A1F]/20', 'border-[#FF5A1F]', 'text-white');
+          btn.classList.remove('bg-[#192132]', 'border-white/10', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-[#FF5A1F]/20', 'border-[#FF5A1F]', 'text-white');
+          btn.classList.add('bg-[#192132]', 'border-white/10', 'text-slate-300');
+        }
+      });
+      updateFuelCalculator();
+    }
+
+    function updateFuelCalculator() {
+      const hrs = parseFloat(document.getElementById('fuel-dur-slider').value);
+      document.getElementById('fuel-dur-val').textContent = `${hrs.toFixed(1)} hrs`;
+
+      const naRate = state.heatMode === 'alpine' ? 600 : (state.heatMode === 'dubai' ? 750 : 900);
+      const fluidRate = state.heatMode === 'alpine' ? 0.6 : (state.heatMode === 'dubai' ? 0.85 : 1.1);
+
+      const totalCarbs = Math.round(hrs * 85);
+      const pf30Gels = Math.ceil(totalCarbs / 30);
+      const totalNa = Math.round(hrs * naRate);
+      const totalLiters = hrs * fluidRate;
+      const flasks = Math.ceil(totalLiters / 0.49); // 490ml Salomon XA Filter flasks
+
+      document.getElementById('fuel-output-grid').innerHTML = `
+        <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3">
+          <span class="text-[10px] text-slate-400 font-semibold block">PF30 Gels (30g)</span>
+          <span class="text-[18px] font-black text-[#FF5A1F]">${pf30Gels} gels</span>
+          <span class="text-[10px] text-slate-400 block">${totalCarbs}g total carbs</span>
+        </div>
+        <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3">
+          <span class="text-[10px] text-slate-400 font-semibold block">Sodium Target</span>
+          <span class="text-[18px] font-black text-cyan-400">${totalNa.toLocaleString()} mg</span>
+          <span class="text-[10px] text-slate-400 block">${naRate} mg/hr</span>
+        </div>
+        <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3">
+          <span class="text-[10px] text-slate-400 font-semibold block">Salomon XA Flasks</span>
+          <span class="text-[18px] font-black text-emerald-400">${flasks} × 490ml</span>
+          <span class="text-[10px] text-slate-400 block">${totalLiters.toFixed(1)}L total fluid</span>
+        </div>
+        <div class="bg-[#07090D] border border-white/[0.07] rounded-xl p-3">
+          <span class="text-[10px] text-slate-400 font-semibold block">Gel Cadence</span>
+          <span class="text-[18px] font-black text-white">Every 20m</span>
+          <span class="text-[10px] text-slate-400 block">Start at min 20</span>
+        </div>
+      `;
+    }
+
+    // Built-In Gym Rest & Tempo Timer
+    let gymSec = 90;
+    let gymTimerId = null;
+
+    function renderGymTimer() {
+      const m = String(Math.floor(gymSec / 60)).padStart(2, '0');
+      const s = String(gymSec % 60).padStart(2, '0');
+      document.getElementById('gym-timer-display').textContent = `${m}:${s}`;
+    }
+
+    function setGymTimer(seconds) {
+      triggerHaptic(8);
+      if (gymTimerId) { clearInterval(gymTimerId); gymTimerId = null; }
+      gymSec = seconds;
+      renderGymTimer();
+      document.getElementById('gym-timer-btn').textContent = 'Start';
+    }
+
+    function toggleGymTimer() {
+      triggerHaptic(12);
+      const btn = document.getElementById('gym-timer-btn');
+      if (gymTimerId) {
+        clearInterval(gymTimerId);
+        gymTimerId = null;
+        btn.textContent = 'Resume';
+      } else {
+        btn.textContent = 'Pause';
+        gymTimerId = setInterval(() => {
+          if (gymSec > 0) {
+            gymSec--;
+            renderGymTimer();
+          } else {
+            clearInterval(gymTimerId);
+            gymTimerId = null;
+            btn.textContent = 'Start';
+            showToast("Rest Complete — Next Eccentric Set!", "blaze");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetGymTimer() {
+      setGymTimer(90);
+    }
+
+    // 14. INITIALIZE APP
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderTelemetry();
+      attachWeekSwipeGesture();
+      renderTodayView();
+      switchTab(state.activeTab || 'today');
+    });
+  </script>
+</body>
+</html>
